@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igwe-Na-Baba: Defensive Analysis</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://aistudiocdn.com/react@^19.2.0",
+      "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+      "react/": "https://aistudiocdn.com/react@^19.2.0/"
+    }
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #111827; /* bg-gray-900 */
+    }
+    /* Simple fade-in animation for smoother loading */
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fade-in 0.5s ease-out forwards;
+    }
+
+    /* 3D Text Animation for Welcome Page */
+    @keyframes text-pop-in-out {
+      0% {
+        opacity: 0;
+        transform: perspective(800px) rotateX(80deg) scale(0.8);
+        text-shadow: none;
+      }
+      30%, 70% {
+        opacity: 1;
+        transform: perspective(800px) rotateX(0deg) scale(1);
+        text-shadow: 0 0 15px #06b6d4, 0 0 25px #06b6d4, 0 0 40px #06b6d4;
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(800px) rotateX(-80deg) scale(0.8);
+        text-shadow: none;
+      }
+    }
+    .animate-text-pop {
+       animation: text-pop-in-out 5s ease-in-out forwards;
+    }
+
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
